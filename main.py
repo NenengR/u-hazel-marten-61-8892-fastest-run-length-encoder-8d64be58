@@ -4,7 +4,9 @@ Reads the single input file in /input and writes the encoding to the
 matching file in /output. The encoding is each maximal run of equal
 lowercase letters as the letter followed by its decimal length.
 
-Method: a whole-line big-integer xor against itself shifted by one byte
+Method, verified on the kit examples and random lines against a plain
+groupby encoder: a whole-line big-integer xor against itself shifted
+by one byte
 marks every run start (nonzero) and every repeated letter (zero) in one
 C-level pass. When repeats are rare, the answer is mostly the input
 interleaved with "1" digits, with the few longer runs spliced in. When
